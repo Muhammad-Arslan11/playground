@@ -1,0 +1,50 @@
+
+
+// sass variables
+$primary :green;
+$secondary :blue;
+$bg_color: gray;
+
+// sass functions
+// sass mixins
+//  @mixin important-text{
+//     color:red;
+//     font-size:32px;
+//     font-weight:bold;
+//}
+
+// sass mixins with arguments
+@mixin important-text($color:red,$size:32px,$weight:bold){
+    color:$color;
+    font-size:$size;
+    font-weight:$weight;
+}
+// sass extends
+
+body{
+    font: {
+        family: Helvetica, sans-serif;
+        size: 16px;
+        weight: bold;
+      }
+    background-color:$bg_color;
+
+    h1{
+        color:$primary;
+    }
+    p{
+        color:$secondary;
+    }
+    .imp{
+        @include important-text;
+    }
+    .imp-green{
+        @include important-text($color:green,$size:24px,$weight:normal);
+    }
+    .imp-blue{
+        @include important-text($color:blue,$size:16px,$weight:normal);
+    }
+    .imp-cyan{
+        @include important-text($color:cyan,$size:12px,$weight:normal);
+    }
+}
